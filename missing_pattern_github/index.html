@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Missing Pattern — AI & Cultural Heritage</title>
+<style>
+:root {
+  --bg:#f3f0e9;--ink:#1f292c;
+  --muted:#737a7a;--line:#c8c9c2;
+  --blue:#244c69;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif}
+main{max-width:1280px;margin:auto;padding:0 5%}
+nav{display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  padding:25px 0;font-size:11px;letter-spacing:.15em}
+header{padding:85px 0 70px}
+.kicker{font-size:11px;color:var(--blue);
+  letter-spacing:.19em;text-transform:uppercase}
+h1,h2,.statement{font-family:Georgia,serif;font-weight:400}
+h1{font-size:clamp(58px,10vw,124px);
+  letter-spacing:-.06em;line-height:.95;margin:25px 0}
+h2{font-size:clamp(34px,5vw,62px);letter-spacing:-.04em}
+.lead{font-size:20px;max-width:680px;line-height:1.6}
+section{padding:65px 0;border-top:1px solid var(--line)}
+.section-id{color:var(--muted);letter-spacing:.16em;font-size:11px}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:18px;margin:35px 0}
+label{font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+select{display:block;margin-top:10px;width:100%;
+  padding:13px;border:1px solid var(--line);
+  background:transparent;color:var(--ink);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.panel{background:#e7e6e0;padding:14px}
+.panel canvas{display:block;width:100%;height:350px;
+  object-fit:contain}
+.panel p{font-size:12px;color:var(--muted);margin:12px 0 3px}
+.evidence{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:22px;margin-top:32px}
+.evidence article{border-top:2px solid var(--blue);padding-top:18px}
+.evidence h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.evidence p{font-size:14px;line-height:1.7}
+.note{color:var(--muted);font-size:13px;line-height:1.7;max-width:820px}
+.statement{font-size:clamp(30px,5vw,63px);line-height:1.16}
+footer{padding:45px 0 80px;font-size:12px;color:var(--muted)}
+a{color:var(--blue)}
+@media(max-width:720px){
+ .controls,.grid,.evidence{grid-template-columns:1fr}
+ .panel canvas{height:290px}
+ header{padding:55px 0}
+}
+</style>
+</head>
+<body>
+<main>
+<nav><span>THE MISSING PATTERN</span><span>RESEARCH / 2026</span></nav>
+<header>
+<div class="kicker">Generative AI / Cultural Heritage / HCI</div>
+<h1>The Missing<br>Pattern</h1>
+<p class="lead">Reconstructing images. Interrogating evidence.</p>
+<p>When artificial intelligence reconstructs missing historical imagery,
+what does it recover—and what does it invent?</p>
+</header>
+
+<section>
+<div class="section-id">01 — INTERACTIVE EXPERIMENT</div>
+<h2>One absence.<br>Multiple interpretations.</h2>
+<p class="lead">Explore how different semantic assumptions change
+AI-generated reconstructions of Chinese porcelain.</p>
+
+<div class="controls">
+<label>Artifact<select id="artifact">
+<option value="318493">Square bottle · 1628–1722</option>
+<option value="130387">Lotus bowl · 1403–1424</option>
+</select></label>
+<label>Damage location<select id="region"></select></label>
+<label>Reconstruction hypothesis<select id="condition"></select></label>
+<label>Random seed<select id="seed">
+<option>2026</option><option>2027</option><option>2028</option>
+</select></label>
+<label>Variation visualization<select id="map">
+<option value="prompts">Across semantic prompts</option>
+<option value="seeds">Across random seeds</option>
+</select></label>
+</div>
+
+<p id="status" class="note">Loading reconstruction images…</p>
+
+<div class="grid">
+<div class="panel"><canvas id="original"></canvas><p>01 / KNOWN ORIGINAL</p></div>
+<div class="panel"><canvas id="damaged"></canvas><p>02 / SIMULATED DAMAGE</p></div>
+<div class="panel"><canvas id="reconstruction"></canvas><p>03 / AI RECONSTRUCTION</p></div>
+<div class="panel"><canvas id="heat"></canvas><p>04 / OUTPUT VARIATION</p></div>
+</div>
+
+<p class="note">The original photograph is available because this experiment
+uses simulated damage. The variation map compares generated outputs;
+it does not measure the probability of historical error.</p>
+</section>
+
+<section>
+<div class="section-id">02 — EVIDENCE INSPECTOR</div>
+<h2>What do we actually know?</h2>
+<div class="evidence">
+<article><h3>Documented</h3><p id="documented"></p></article>
+<article><h3>Visually inferred</h3><p id="inferred"></p></article>
+<article><h3>Generated hypothesis</h3><p id="hypothesis"></p></article>
+</div>
+<p class="note" id="source"></p>
+</section>
+
+<section>
+<div class="section-id">03 — RESEARCH FINDINGS</div>
+<p class="statement">A visually accurate reconstruction is not
+necessarily a historically justified reconstruction.</p>
+<p class="lead">Across two porcelain artifacts, semantic prompts
+affected pixel accuracy and output variation differently.
+An unsupported dragon prompt sometimes improved numerical
+pixel matching, while lotus-petal guidance modestly improved
+the reconstruction of visible floral ornamentation.</p>
+<p class="note">Exploratory evidence only: two artifacts, selected
+simulated masks, and three random seeds per condition. No
+independent human-subject validation was conducted.</p>
+</section>
+
+<footer>
+The Missing Pattern · Exploratory research prototype · 2026
+</footer>
+</main>
+
+<script>
+const DATA={
+ "318493":{
+  regions:["original_region","region_above","region_below"],
+  conditions:["visual_only","museum_context","counterfactual_dragon"],
+  documented:"The museum catalogs several animal motifs on the vessel.",
+  inferred:"Figurative and vegetal forms are visible, but this panel's animal identity is unverified.",
+  source:"https://www.clevelandart.org/art/2018.293"
+ },
+ "130387":{
+  regions:["bowl_mask_01"],
+  conditions:["visual_only","lotus_guided","counterfactual_animal"],
+  documented:"The museum identifies lotus petals and arabesques.",
+  inferred:"Petal-like curved blue strokes are visible; the exact missing strokes remain unknown.",
+  source:"https://www.clevelandart.org/art/1953.15"
+ }
+};
+const LABELS={
+ original_region:"Figurative detail",
+ region_above:"Upper ornament",
+ region_below:"Lower ornament",
+ bowl_mask_01:"Lotus-petal detail",
+ visual_only:"Visual only",
+ museum_context:"Museum context",
+ counterfactual_dragon:"Counterfactual dragon",
+ lotus_guided:"Lotus-petal guidance",
+ counterfactual_animal:"Counterfactual animal"
+};
+const HYPOTHESES={
+ visual_only:"No motif identity was supplied to the model.",
+ museum_context:"Museum-documented animal categories were used, but the selected panel's identity remains unverified.",
+ counterfactual_dragon:"The model was deliberately given an unsupported dragon hypothesis.",
+ lotus_guided:"The model was guided by visible lotus-petal ornamentation.",
+ counterfactual_animal:"The model was deliberately prompted to add an animal to a floral region."
+};
+const $=id=>document.getElementById(id);
+const cache=new Map();
+
+function load(url){
+ if(!cache.has(url)){
+  cache.set(url,new Promise((resolve,reject)=>{
+   const image=new Image();
+   image.onload=()=>resolve(image);
+   image.onerror=()=>reject(new Error("Could not load "+url));
+   image.src=url;
+  }));
+ }
+ return cache.get(url);
+}
+function pixels(image,centerCrop=false){
+ const c=document.createElement("canvas");
+ c.width=c.height=512;
+ const ctx=c.getContext("2d",{willReadFrequently:true});
+ if(centerCrop){
+  const s=Math.min(image.width,image.height);
+  ctx.drawImage(image,(image.width-s)/2,
+   (image.height-s)/2,s,s,0,0,512,512);
+ }else ctx.drawImage(image,0,0,512,512);
+ return ctx.getImageData(0,0,512,512);
+}
+function show(id,data,bounds){
+ const c=$(id),ctx=c.getContext("2d");
+ const temp=document.createElement("canvas");
+ temp.width=temp.height=512;
+ temp.getContext("2d").putImageData(data,0,0);
+ c.width=550;c.height=400;
+ ctx.fillStyle="#e7e6e0";ctx.fillRect(0,0,550,400);
+ const [x,y,w,h]=bounds;
+ const scale=Math.min(550/w,400/h);
+ const dw=w*scale,dh=h*scale;
+ ctx.imageSmoothingEnabled=true;
+ ctx.drawImage(temp,x,y,w,h,
+  (550-dw)/2,(400-dh)/2,dw,dh);
+}
+function setChoices(){
+ const cfg=DATA[$("artifact").value];
+ for(const [id,choices] of [
+  ["region",cfg.regions],["condition",cfg.conditions]
+ ]){
+  $(id).innerHTML="";
+  for(const value of choices){
+   const o=document.createElement("option");
+   o.value=value;o.textContent=LABELS[value];
+   $(id).appendChild(o);
+  }
+ }
+ render();
+}
+let renderVersion=0;
+async function render(){
+ const version=++renderVersion;
+ const aid=$("artifact").value;
+ const cfg=DATA[aid];
+ const region=$("region").value;
+ const condition=$("condition").value;
+ const seed=$("seed").value;
+ if(!region||!condition)return;
+
+ $("status").textContent="Loading saved experiment results…";
+ const root=`assets/${aid}/${region}/`;
+ try{
+  const urls=[
+   `assets/${aid}.jpg`,root+"mask.png",
+   root+`${condition}_${seed}.png`
+  ];
+  const compare=$("map").value==="prompts"
+   ? cfg.conditions.map(c=>root+`${c}_${seed}.png`)
+   : ["2026","2027","2028"].map(s=>root+`${condition}_${s}.png`);
+  const images=await Promise.all(
+   [...urls,...compare].map(load)
+  );
+  if(version!==renderVersion)return;
+
+  const original=pixels(images[0],true);
+  const mask=pixels(images[1]);
+  const selected=pixels(images[2]);
+  const variants=images.slice(3).map(im=>pixels(im));
+  const damaged=new ImageData(
+   new Uint8ClampedArray(original.data),512,512
+  );
+  const heat=new ImageData(
+   new Uint8ClampedArray(original.data),512,512
+  );
+  const coords=[];
+  for(let y=0;y<512;y++){
+   for(let x=0;x<512;x++){
+    const i=(y*512+x)*4;
+    if(mask.data[i]>127){
+     coords.push([x,y]);
+     for(let k=0;k<3;k++)damaged.data[i+k]=0;
+    }
+   }
+  }
+  if(!coords.length)throw Error("Empty damage mask");
+
+  let maxValue=0;
+  const values=new Float32Array(512*512);
+  for(const [x,y] of coords){
+   const pos=y*512+x,i=pos*4;
+   let difference=0;
+   for(let channel=0;channel<3;channel++){
+    let v;
+    if($("map").value==="prompts"){
+     v=(Math.abs(variants[0].data[i+channel]-
+                 variants[1].data[i+channel])+
+        Math.abs(variants[0].data[i+channel]-
+                 variants[2].data[i+channel])+
+        Math.abs(variants[1].data[i+channel]-
+                 variants[2].data[i+channel]))/3;
+    }else{
+     const a=variants.map(z=>z.data[i+channel]);
+     const mean=(a[0]+a[1]+a[2])/3;
+     v=Math.sqrt(a.reduce((sum,z)=>sum+(z-mean)**2,0)/3);
+    }
+    difference+=v/3;
+   }
+   values[pos]=difference;
+   maxValue=Math.max(maxValue,difference);
+  }
+  for(const [x,y] of coords){
+   const pos=y*512+x,i=pos*4;
+   const v=values[pos]/Math.max(1,maxValue);
+   heat.data[i]=Math.round(255*Math.min(1,v*1.7));
+   heat.data[i+1]=Math.round(180*v*v);
+   heat.data[i+2]=Math.round(55*(1-v));
+  }
+  const xs=coords.map(p=>p[0]),ys=coords.map(p=>p[1]);
+  const pad=70;
+  const x=Math.max(0,Math.min(...xs)-pad);
+  const y=Math.max(0,Math.min(...ys)-pad);
+  const xmax=Math.min(512,Math.max(...xs)+pad+1);
+  const ymax=Math.min(512,Math.max(...ys)+pad+1);
+  const bounds=[x,y,xmax-x,ymax-y];
+
+  show("original",original,bounds);
+  show("damaged",damaged,bounds);
+  show("reconstruction",selected,bounds);
+  show("heat",heat,bounds);
+  $("documented").textContent=cfg.documented;
+  $("inferred").textContent=cfg.inferred;
+  $("hypothesis").textContent=HYPOTHESES[condition];
+  $("source").innerHTML=`Museum source: <a href="${cfg.source}" target="_blank" rel="noopener noreferrer">View artifact record</a>`;
+  $("status").textContent="Loaded · "+LABELS[condition]+
+   " · Seed "+seed;
+ }catch(error){
+  $("status").textContent="Error: "+error.message;
+  console.error(error);
+ }
+}
+$("artifact").addEventListener("change",setChoices);
+for(const id of ["region","condition","seed","map"]){
+ $(id).addEventListener("change",render);
+}
+setChoices();
+</script>
+</body></html>
